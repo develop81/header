@@ -1,0 +1,63 @@
+/* ===========================
+   MENU BUTTON
+=========================== */
+
+.menu-btn {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown container */
+.menu-btn__dropdown {
+    position: absolute;
+    top: calc(100% + .4rem);
+    right: 0;
+    min-width: 160px;
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border-radius: 8px;
+    padding: .4rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 20;
+}
+
+/* Open state */
+.menu-btn--open .menu-btn__dropdown {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Dropdown item */
+.menu-btn__item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem 1rem;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .15s ease;
+
+    &:hover {
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
+    }
+}
+
+.menu-btn__icon {
+    font-size: 1.2em;
+    display: inline-flex;
+}
+
+/* Divider */
+.menu-btn__divider {
+    height: 1px;
+    background: var(--btn-ghost-border);
+    margin: .4rem 0;
+}
+
+        

@@ -1,0 +1,34 @@
+@use './variables' as *;
+
+.error__page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: $color-background;
+
+    .error__code {
+        font-size: 10rem;
+        font-weight: bold;
+        color: $color-error;
+    }
+
+    .error__message {
+        font-size: 2rem;
+        color: $color-text;
+    }
+
+    .home__link {
+        margin-top: 2rem;
+        padding: 0.5rem 1rem;
+        background-color: $color-primary;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+
+        &:hover {
+            background-color: darken($color-primary, 10%);
+        }
+    }
+}

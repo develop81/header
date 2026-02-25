@@ -1,0 +1,32 @@
+@use './variables' as *;
+
+.darkModeToggle__containeur {
+    // position: fixed;
+    top: 1em;
+    right: 1em;
+    // z-index: 1000;
+
+    .darkModeToggle__containeur__button {
+        background-color: $button-background;
+        border: none;
+        border-radius: 50%;
+        width: 3em;
+        height: 3em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: $button-hover-background;
+        }
+
+        .icon, .icone {
+            width: 1.5em;
+            height: 1.5em;
+            fill: $icon-color;
+        }
+    }
+}

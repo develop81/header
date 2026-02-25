@@ -1,0 +1,20 @@
+@use './variables' as *;
+
+.containeur__accueil {
+    background-color: #008000;
+    // padding: 2em;
+    text-align: center;
+    color:#803100;
+    
+    &__content {
+        margin-top: 1em;
+        font-size: 1.2em;
+        color: $color-primary;
+        background-color: $background;
+    }
+
+    &__content:hover {
+        color: $color-accent;
+        
+    }
+}

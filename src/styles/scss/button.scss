@@ -1,0 +1,224 @@
+@use './variables' as *;
+
+/* ===========================
+   BUTTON BASE
+=========================== */
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .6rem 1rem;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    // user-select: none;
+    overflow: hidden;
+    transition: background .2s ease, transform .1s ease;
+
+    &:active {
+        transform: scale(.97);
+    }
+
+    /* Ripple */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, .3);
+        opacity: 0;
+        transform: scale(0);
+        border-radius: inherit;
+        transition: transform .4s, opacity .4s;
+    }
+
+    &--ripple::after {
+        opacity: 1;
+        transform: scale(2.5);
+    }
+
+    /* Icon only */
+    &--icon-only {
+        padding: .6rem;
+    }
+
+    /* Spinner */
+    &__spinner {
+        width: 1.2em;
+        height: 1.2em;
+        border: 3px solid rgba(255, 255, 255, .3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        font-size: 1.2em;
+    }
+
+    &__label {
+        display: inline-block;
+    }
+}
+
+/* ===========================
+   SIZES
+=========================== */
+
+.btn--sm {
+    padding: .4rem .8rem;
+    font-size: .85rem;
+}
+
+.btn--md {
+    padding: .6rem 1rem;
+    font-size: 1rem;
+}
+
+.btn--lg {
+    padding: .8rem 1.2rem;
+    font-size: 1.1rem;
+}
+
+/* ===========================
+   SHAPES
+=========================== */
+
+.btn--shape-rounded {
+    border-radius: 8px;
+}
+
+.btn--shape-pill {
+    border-radius: 999px;
+}
+
+.btn--shape-square {
+    border-radius: 4px;
+}
+
+/* ===========================
+   VARIANTS (light mode)
+=========================== */
+
+.btn--primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+
+.btn--primary:hover {
+    background: var(--btn-primary-bg-hover);
+}
+
+.btn--secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+}
+
+.btn--danger {
+    background: var(--btn-danger-bg);
+    color: var(--btn-danger-text);
+}
+
+.btn--ghost {
+    background: transparent;
+    border: 1px solid var(--btn-ghost-border);
+    color: var(--btn-ghost-text);
+}
+
+/* ===========================
+   STATES
+=========================== */
+
+.btn--disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn--loading {
+    cursor: wait;
+
+    .btn__label,
+    .btn__icon {
+        opacity: 0;
+    }
+}
+
+/* NavLink active */
+.btn--active {
+    box-shadow: 0 0 0 2px rgba(74, 108, 247, .35);
+}
+/* ===========================
+   BUTTON GROUP
+=========================== */
+
+.btn-group {
+    display: inline-flex;
+
+    &--vertical {
+        flex-direction: column;
+    }
+
+    >.btn:not(:last-child) {
+        margin-right: -1px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    >.btn:not(:first-child) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}
+
+
+/* ===========================
+   BUTTON TOOLBAR
+=========================== */
+
+.btn-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+
+/* Orientation */
+.btn-toolbar--vertical {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Group fusion (optional) */
+.btn-toolbar__group {
+    display: inline-flex;
+
+    >.btn:not(:last-child) {
+        margin-right: -1px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    >.btn:not(:first-child) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}
+
+/* Responsive helpers */
+@media (max-width: 480px) {
+    .btn-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

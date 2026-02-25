@@ -1,0 +1,31 @@
+@use './variables' as *;
+.content {
+    background-color: $background;
+
+   
+.content__mentionsLegales {
+ 
+    padding: 2em;
+    color: $color-primary;
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 0.5em;
+        color: $color-accent;
+    }
+
+    p {
+        margin-bottom: 1em;
+        line-height: 1.6;
+    }
+
+    a {
+        color: $color-link;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+}

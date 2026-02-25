@@ -1,0 +1,11 @@
+@use './variables.scss'as*;
+
+.main {
+    // padding: 1em 6em;
+    min-height: calc(100vh - 280px);
+    min-height: 100vh;
+
+    @media (max-width: 950px) {
+        padding-inline: 1.25em;
+    }
+}

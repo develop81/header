@@ -1,0 +1,118 @@
+@use './variables'as *;
+
+
+.header {
+    display: flex;
+    text-align: center;
+    font-weight: 500;
+    padding: 40px 95px 0px 95px;
+    height: 140px;
+    width: 100%;
+    place-items: center;
+    justify-content: space-between;
+    justify-self: auto;
+    padding: 2px;
+
+
+
+
+    .logo {
+        height: 80px;
+        width: 80px;
+        place-items: center;
+        text-align: center;
+        margin-left: 10px;
+        border-radius: 50%;
+        border: 2px solid bisque;
+    }
+
+    .header__hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 25px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+
+        span {
+            display: block;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            display: flex;
+        }
+    }
+
+    .header__nav {
+        color: $title-color;
+        gap: 2rem;
+        margin-left: 20px;
+        height: 100%;
+        width: 100%;
+        text-align: right;
+
+        .header__list {
+            list-style: none;
+            display: flex;
+            gap: 1em;
+
+            .header__item {
+                margin: 0.5em 0;
+                // list-style: none;
+                list-style: none;
+                // font-size: 14px;
+                font-size: 3em;
+                font-weight: bold;
+                // font-weight: 500;
+                color: $title-color-1;
+                white-space: nowrap;
+
+                & .nav-active {
+                    // text-decoration: none;
+                    color: $title-color-2;
+                }
+
+                a {
+                    // list-style: none;
+                    color: #db3535;
+                    // text-decoration: none;
+                    // list-style: none;
+                    // padding: 3em;
+                    background: #cdc3c3;
+
+                    &:hover {
+
+                        color: aqua;
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+
+        // a {
+        //     color: $color-text;
+        //     text-decoration: none;
+        //     font-weight: bold;
+        //     list-style-type: none;
+
+        //     &:hover {
+        //         list-style: none;
+        //         text-decoration: underline;
+        //         color: bisque;
+        //     }
+        // }
+    }
+
+    .header__actions {
+        // display: flex;
+        gap: 1em;
+        top: 1em;
+        right: 1em;
+    }
+}
